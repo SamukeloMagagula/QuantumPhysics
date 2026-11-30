@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# Generated TTS audio cache
+server/cache/*
+!server/cache/.gitkeep
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

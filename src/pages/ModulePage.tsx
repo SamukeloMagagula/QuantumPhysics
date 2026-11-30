@@ -5,6 +5,7 @@ import GlassPanel from '../components/GlassPanel';
 import ModuleSidebar from '../components/ModuleSidebar';
 import ContentRenderer from '../components/ContentRenderer';
 import VideoEmbed from '../components/VideoEmbed';
+import ListenBar from '../components/ListenBar';
 import QuizRunner from '../components/QuizRunner';
 import CertificateModal from '../components/CertificateModal';
 import { getModuleProgress, markCertIssued } from '../lib/progress';
@@ -37,6 +38,8 @@ export default function ModulePage() {
         <p className="text-ink-3">{mod.summary}</p>
         <span className="label-mono">{mod.estMinutes} min read</span>
       </div>
+
+      <ListenBar mod={mod} />
 
       <div className="grid gap-6 md:grid-cols-[280px_1fr]">
         <GlassPanel className="hidden p-3 md:block">
