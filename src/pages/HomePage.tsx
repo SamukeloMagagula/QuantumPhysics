@@ -41,12 +41,12 @@ export default function HomePage() {
       <section className="relative overflow-hidden pt-10 pb-8">
         <GhostText text="PHANTOMQ" className="left-1/2 top-4 w-full -translate-x-1/2 text-center" />
 
-        <p className="label-mono relative mb-10 ml-auto max-w-xs text-right normal-case tracking-normal text-ink-3">
+        <p className="label-mono relative mb-10 max-w-xs text-left normal-case tracking-normal text-ink-3 lg:ml-auto lg:text-right">
           We turn quantum physics, encryption, and AI into courses you can actually finish — from
           first lesson to a real certificate.
         </p>
 
-        <div className="relative grid gap-8 lg:grid-cols-[280px_1fr] lg:items-end">
+        <div className="relative grid gap-6 sm:gap-8 lg:grid-cols-[280px_1fr] lg:items-end">
           <GlassPanel tone="accent" className="order-2 flex flex-col gap-4 p-6 lg:order-1">
             <div className="font-display text-xl">
               PhantomQ<sup className="text-[0.5em]">®</sup>
@@ -60,7 +60,7 @@ export default function HomePage() {
             </a>
           </GlassPanel>
 
-          <h1 className="font-display order-1 text-right text-4xl sm:text-6xl lg:text-7xl lg:order-2">
+          <h1 className="font-display order-1 text-left text-[2.5rem] leading-[0.95] sm:text-6xl lg:order-2 lg:text-right lg:text-7xl">
             Learning
             <br />
             quantum physics
@@ -71,7 +71,7 @@ export default function HomePage() {
           </h1>
         </div>
 
-        <div className="relative mt-8 flex items-center justify-end gap-4">
+        <div className="relative mt-8 flex items-center justify-start gap-4 lg:justify-end">
           <span className="label-mono normal-case tracking-normal">Start learning</span>
           <a href="#courses" className="btn-circle text-xl" aria-label="Start learning">
             {'↗'}

@@ -10,9 +10,9 @@ const links = [
 
 export default function Navbar() {
   return (
-    <header className="sticky top-4 z-50 px-4">
+    <header className="sticky top-4 z-50 px-3 sm:px-4">
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 rounded-full border border-black/8 bg-bg-raise/95 p-1.5 shadow-[0_12px_30px_-16px_rgba(20,20,20,0.35)] backdrop-blur">
-        <Link to="/" className="font-display rounded-full bg-bg-base px-4 py-2 text-sm">
+        <Link to="/" className="font-display shrink-0 rounded-full bg-bg-base px-3 py-2 text-xs sm:px-4 sm:text-sm">
           PhantomQ<sup className="text-[0.55em]">®</sup>
         </Link>
         <nav className="hidden items-center gap-1 md:flex">
@@ -30,8 +30,9 @@ export default function Navbar() {
             </NavLink>
           ))}
         </nav>
-        <Link to="/courses/quantum-physics" className="btn-primary text-xs">
-          Start learning <span aria-hidden="true">{'↗'}</span>
+        <Link to="/courses/quantum-physics" className="btn-primary shrink-0 px-3 py-2 text-xs sm:px-5 sm:py-2.5">
+          <span className="hidden sm:inline">Start learning</span>
+          <span className="sm:hidden">Start</span> <span aria-hidden="true">{'↗'}</span>
         </Link>
       </div>
     </header>
