@@ -41,6 +41,10 @@ export default function ModulePage() {
 
       <ListenBar mod={mod} />
 
+      <div className="md:hidden">
+        <ModuleSidebar courseId={courseId} modules={modules} variant="pills" />
+      </div>
+
       <div className="grid gap-6 md:grid-cols-[280px_1fr]">
         <GlassPanel className="hidden p-3 md:block">
           <ModuleSidebar courseId={courseId} modules={modules} />

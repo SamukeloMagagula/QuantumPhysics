@@ -64,7 +64,7 @@ export default function QuizRunner({ moduleId, questions, onPassed }: QuizRunner
                     type="button"
                     disabled={submitted}
                     onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: ci }))}
-                    className={`rounded-xl border px-4 py-2.5 text-left text-sm text-ink-2 transition-colors ${stateClasses} disabled:cursor-default`}
+                    className={`rounded-xl border px-4 py-2.5 text-left text-sm text-ink-2 transition-[transform,background-color,border-color] enabled:hover:-translate-y-0.5 ${stateClasses} disabled:cursor-default`}
                   >
                     {choice}
                   </button>

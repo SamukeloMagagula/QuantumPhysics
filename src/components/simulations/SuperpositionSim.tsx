@@ -53,7 +53,7 @@ export default function SuperpositionSim() {
               max={100}
               value={bias}
               onChange={(e) => setBias(Number(e.target.value))}
-              className="w-48"
+              className="range-field w-48"
             />
           </label>
           <div className="flex gap-3">
