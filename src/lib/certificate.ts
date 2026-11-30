@@ -65,7 +65,7 @@ export function renderCertificate(info: CertificateInfo): HTMLCanvasElement {
   ctx.textAlign = 'center';
   ctx.fillStyle = 'rgba(139, 146, 171, 1)';
   ctx.font = '600 22px "JetBrains Mono", monospace';
-  ctx.fillText('QUANTUM ACADEMY', WIDTH / 2, 280);
+  ctx.fillText('PHANTOMQ RESEARCH HUB', WIDTH / 2, 280);
 
   ctx.fillStyle = '#f4f6fb';
   ctx.font = '800 56px Inter, sans-serif';

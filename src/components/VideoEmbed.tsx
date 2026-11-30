@@ -5,7 +5,7 @@ export default function VideoEmbed({ video }: { video: ModuleVideo }) {
   return (
     <GlassPanel className="overflow-hidden p-4">
       <div className="label-mono mb-3">Watch · reference video</div>
-      <div className="aspect-video overflow-hidden rounded-xl border border-white/8">
+      <div className="aspect-video overflow-hidden rounded-xl border border-black/8">
         <iframe
           className="h-full w-full"
           src={`https://www.youtube.com/embed/${video.youtubeId}`}

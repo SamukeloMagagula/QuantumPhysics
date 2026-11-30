@@ -42,7 +42,7 @@ export default function CertificatesPage() {
       {
         learnerName,
         title: course.title,
-        subtitle: 'Quantum Academy course completion',
+        subtitle: 'PhantomQ Research Hub course completion',
         date: new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }),
         kind: 'course',
       },

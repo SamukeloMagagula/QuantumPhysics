@@ -61,7 +61,7 @@ export default function CoursePage() {
                 <GlassPanel hoverable className="flex items-center gap-4 p-5">
                   <span
                     className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-bold ${
-                      passed ? 'bg-ok/20 text-ok' : 'bg-white/8 text-ink-3'
+                      passed ? 'bg-ok/20 text-ok' : 'bg-black/8 text-ink-3'
                     }`}
                   >
                     {passed ? '✓' : i + 1}
@@ -82,7 +82,7 @@ export default function CoursePage() {
         <CertificateModal
           kind="course"
           title={course.title}
-          subtitle="Quantum Academy course completion"
+          subtitle="PhantomQ Research Hub course completion"
           onClose={() => setShowCert(false)}
           onIssued={() => {
             markCourseCertIssued(courseId);

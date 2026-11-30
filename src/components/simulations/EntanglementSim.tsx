@@ -24,7 +24,7 @@ export default function EntanglementSim() {
     <div className="flex flex-col items-center gap-5">
       <div className="flex items-center gap-6">
         <Particle label="A" spin={spinA} />
-        <div key={pulse} className="relative h-px w-16 bg-white/10">
+        <div key={pulse} className="relative h-px w-16 bg-black/10">
           {spinA !== null && (
             <div className="absolute inset-0 animate-[pulseline_0.6s_ease-out] bg-accent" />
           )}
@@ -67,7 +67,7 @@ function Particle({ label, spin }: { label: string; spin: Spin }) {
           spin === null ? 'border-accent-2/40 text-ink-3' : 'border-accent text-ink-1'
         }`}
         style={{
-          background: spin === null ? 'rgba(129,140,248,0.08)' : 'rgba(94,234,212,0.15)',
+          background: spin === null ? 'rgba(20,20,20,0.05)' : 'rgba(227,255,53,0.35)',
         }}
       >
         {spin ?? '?'}

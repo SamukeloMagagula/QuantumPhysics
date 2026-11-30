@@ -97,7 +97,7 @@ export default function ListenBar({ mod }: { mod: Module }) {
         )}
       </div>
 
-      <div className="h-1.5 min-w-[80px] flex-1 overflow-hidden rounded-full bg-white/8">
+      <div className="h-1.5 min-w-[80px] flex-1 overflow-hidden rounded-full bg-black/8">
         <div className="h-full rounded-full bg-accent transition-[width]" style={{ width: `${progress * 100}%` }} />
       </div>
 
@@ -106,7 +106,7 @@ export default function ListenBar({ mod }: { mod: Module }) {
         <select
           value={voice}
           onChange={(e) => handleVoiceChange(e.target.value)}
-          className="select-field rounded-lg border border-white/10 bg-white/5 px-2 py-1.5 text-sm text-ink-1 outline-none focus:border-accent/50"
+          className="select-field rounded-lg border border-black/10 bg-black/5 px-2 py-1.5 text-sm text-ink-1 outline-none focus:border-accent/50"
         >
           {voices.map((v) => (
             <option key={v.id} value={v.id} className="bg-bg-raise">

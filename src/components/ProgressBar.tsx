@@ -14,7 +14,7 @@ export default function ProgressBar({ completed, total, accent = 'teal' }: Progr
         <span className="label-mono">{completed} / {total} modules</span>
         <span className="label-mono">{pct}%</span>
       </div>
-      <div className="h-2 w-full overflow-hidden rounded-full bg-white/8">
+      <div className="h-2 w-full overflow-hidden rounded-full bg-black/8">
         <div
           className={`h-full rounded-full bg-gradient-to-r ${gradient} transition-all duration-500`}
           style={{ width: `${pct}%` }}

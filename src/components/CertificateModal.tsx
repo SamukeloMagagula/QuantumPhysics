@@ -52,11 +52,11 @@ export default function CertificateModal({ title, subtitle, kind, onClose, onIss
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Your full name"
-            className="rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-ink-1 outline-none focus:border-accent/50"
+            className="rounded-xl border border-black/10 bg-black/5 px-4 py-2.5 text-ink-1 outline-none focus:border-accent/50"
           />
         </label>
 
-        <div ref={previewRef} className="overflow-hidden rounded-xl border border-white/10" />
+        <div ref={previewRef} className="overflow-hidden rounded-xl border border-black/10" />
 
         <div className="flex gap-3">
           <button type="button" className="btn-primary" disabled={!name.trim()} onClick={handleDownload}>

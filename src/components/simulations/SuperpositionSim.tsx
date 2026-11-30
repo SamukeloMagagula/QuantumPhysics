@@ -33,8 +33,8 @@ export default function SuperpositionSim() {
           style={{
             background:
               result === null
-                ? 'conic-gradient(from 0deg, rgba(94,234,212,0.35), rgba(129,140,248,0.35), rgba(94,234,212,0.35))'
-                : 'radial-gradient(circle, rgba(94,234,212,0.25), transparent)',
+                ? 'conic-gradient(from 0deg, rgba(227,255,53,0.55), rgba(20,20,20,0.15), rgba(227,255,53,0.55))'
+                : 'radial-gradient(circle, rgba(227,255,53,0.4), transparent)',
           }}
         >
           {result === null ? (
@@ -72,15 +72,15 @@ export default function SuperpositionSim() {
           <span className="label-mono">
             {total} measurement{total === 1 ? '' : 's'} · {pctOne}% came out 1
           </span>
-          <div className="flex h-6 w-full overflow-hidden rounded-lg bg-white/8">
+          <div className="flex h-6 w-full overflow-hidden rounded-lg bg-black/8">
             <div
-              className="flex h-full items-center justify-center bg-accent-2/60 text-xs text-ink-1 transition-[width]"
+              className="flex h-full items-center justify-center bg-accent-2/60 text-xs text-bg-base transition-[width]"
               style={{ width: `${total ? (counts.zero / total) * 100 : 0}%` }}
             >
               {counts.zero > 0 && `0: ${counts.zero}`}
             </div>
             <div
-              className="flex h-full items-center justify-center bg-accent/60 text-xs text-bg-base transition-[width]"
+              className="flex h-full items-center justify-center bg-accent/60 text-xs text-ink-1 transition-[width]"
               style={{ width: `${total ? (counts.one / total) * 100 : 0}%` }}
             >
               {counts.one > 0 && `1: ${counts.one}`}

@@ -6,8 +6,9 @@ export default function Layout({ children }: { children: ReactNode }) {
     <div className="relative min-h-screen overflow-x-hidden">
       <Navbar />
       <main className="mx-auto max-w-6xl px-6 py-10">{children}</main>
-      <footer className="mx-auto max-w-6xl px-6 py-10 text-center">
-        <p className="label-mono">Quantum Academy · learn by doing, get certified</p>
+      <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-6 py-10">
+        <span className="label-mono">© {new Date().getFullYear()} PhantomQ Research Hub</span>
+        <span className="label-mono">LEARN BY DOING — GET CERTIFIED</span>
       </footer>
     </div>
   );

@@ -43,7 +43,7 @@ export default function HashingSim() {
         <input
           value={text}
           onChange={(e) => setText(e.target.value)}
-          className="rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 font-mono text-sm text-ink-1 outline-none focus:border-accent/50"
+          className="rounded-xl border border-black/10 bg-black/5 px-4 py-2.5 font-mono text-sm text-ink-1 outline-none focus:border-accent/50"
         />
       </label>
 
@@ -68,7 +68,7 @@ function HashRow({ label, hash, compareTo }: { label: string; hash: string; comp
   return (
     <div className="flex flex-col gap-1.5">
       <span className="label-mono">{label}</span>
-      <div className="flex flex-wrap gap-[2px] rounded-xl border border-white/8 bg-bg-sunken p-2 font-mono text-xs">
+      <div className="flex flex-wrap gap-[2px] rounded-xl border border-black/8 bg-bg-sunken p-2 font-mono text-xs">
         {hash
           ? [...hash].map((char, i) => (
               <span

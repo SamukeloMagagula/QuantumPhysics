@@ -51,7 +51,7 @@ export default function QuizRunner({ moduleId, questions, onPassed }: QuizRunner
               {q.choices.map((choice, ci) => {
                 const isChosen = chosen === ci;
                 const isCorrect = ci === q.correctIndex;
-                let stateClasses = 'border-white/10 hover:border-white/25';
+                let stateClasses = 'border-black/10 hover:border-black/25';
                 if (submitted) {
                   if (isCorrect) stateClasses = 'border-ok/50 bg-ok/10';
                   else if (isChosen) stateClasses = 'border-danger/50 bg-danger/10';

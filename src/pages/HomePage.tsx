@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { courses, findCourseForModule } from '../data/courses';
 import CourseCard from '../components/CourseCard';
 import GlassPanel from '../components/GlassPanel';
+import GhostText from '../components/GhostText';
 import { getProgress } from '../lib/progress';
 
 const highlights = [
@@ -37,21 +38,53 @@ export default function HomePage() {
 
   return (
     <div className="flex flex-col gap-20">
-      <section className="relative flex flex-col items-center gap-6 overflow-hidden py-16 text-center">
-        <div className="bg-aurora" />
-        <div className="bg-grid absolute inset-0" />
-        <OrbitGraphic />
-        <div className="label-mono relative">Quantum · Encryption · AI</div>
-        <h1 className="font-display relative max-w-3xl text-4xl sm:text-5xl">
-          Learn quantum physics, encryption, and AI — one module at a time
-        </h1>
-        <p className="relative max-w-xl text-ink-3">
-          Structured, bite-sized courses built around real quantum concepts — with quizzes that check your
-          understanding and certificates to show what you've mastered.
+      <section className="relative overflow-hidden pt-10 pb-8">
+        <GhostText text="PHANTOMQ" className="left-1/2 top-4 w-full -translate-x-1/2 text-center" />
+
+        <p className="label-mono relative mb-10 ml-auto max-w-xs text-right normal-case tracking-normal text-ink-3">
+          We turn quantum physics, encryption, and AI into courses you can actually finish — from
+          first lesson to a real certificate.
         </p>
-        <a href="#courses" className="btn-primary relative">
-          Start learning
-        </a>
+
+        <div className="relative grid gap-8 lg:grid-cols-[280px_1fr] lg:items-end">
+          <GlassPanel tone="accent" className="order-2 flex flex-col gap-4 p-6 lg:order-1">
+            <div className="font-display text-xl">
+              PhantomQ<sup className="text-[0.5em]">®</sup>
+            </div>
+            <p className="text-sm">
+              Research Hub for quantum physics, encryption, and AI — built to teach by doing.
+            </p>
+            <p className="text-sm font-bold">3 courses · 11 modules · real certificates</p>
+            <a href="#courses" className="label-mono mt-2 inline-flex items-center gap-1 normal-case tracking-normal">
+              Details <span aria-hidden="true">{'→'}</span>
+            </a>
+          </GlassPanel>
+
+          <h1 className="font-display order-1 text-right text-4xl sm:text-6xl lg:text-7xl lg:order-2">
+            Learning
+            <br />
+            quantum physics
+            <br />
+            that actually
+            <br />
+            clicks
+          </h1>
+        </div>
+
+        <div className="relative mt-8 flex items-center justify-end gap-4">
+          <span className="label-mono normal-case tracking-normal">Start learning</span>
+          <a href="#courses" className="btn-circle text-xl" aria-label="Start learning">
+            {'↗'}
+          </a>
+        </div>
+
+        <div className="relative mt-16 flex flex-wrap items-end justify-between gap-4 border-t border-black/10 pt-6">
+          <div>
+            <div className="font-display text-3xl">Est. 2026</div>
+            <div className="label-mono mt-1">{'// phantomq'}</div>
+          </div>
+          <p className="label-mono text-right">Research Hub — Quantum / Encryption / AI</p>
+        </div>
       </section>
 
       {welcomeBack && (
@@ -94,47 +127,5 @@ export default function HomePage() {
         ))}
       </section>
     </div>
-  );
-}
-
-function OrbitGraphic() {
-  return (
-    <svg
-      className="pointer-events-none relative h-28 w-28 text-accent-2 sm:h-36 sm:w-36"
-      viewBox="0 0 48 48"
-      fill="none"
-    >
-      <circle cx="24" cy="24" r="4.5" fill="currentColor" className="text-accent" />
-      <g stroke="currentColor" strokeWidth="1.5" opacity="0.7">
-        <ellipse
-          cx="24"
-          cy="24"
-          rx="20"
-          ry="8"
-          style={{ transformOrigin: '24px 24px' }}
-          className="orbit-ring animate-[spin_18s_linear_infinite]"
-        />
-        <ellipse
-          cx="24"
-          cy="24"
-          rx="20"
-          ry="8"
-          transform="rotate(60 24 24)"
-          style={{ transformOrigin: '24px 24px' }}
-          className="orbit-ring animate-[spin_24s_linear_infinite_reverse]"
-        />
-        <ellipse
-          cx="24"
-          cy="24"
-          rx="20"
-          ry="8"
-          transform="rotate(120 24 24)"
-          style={{ transformOrigin: '24px 24px' }}
-          className="orbit-ring animate-[spin_30s_linear_infinite]"
-        />
-      </g>
-      <circle cx="44" cy="24" r="2" fill="currentColor" className="text-accent" />
-      <circle cx="14" cy="38.9" r="2" fill="currentColor" className="text-accent" />
-    </svg>
   );
 }

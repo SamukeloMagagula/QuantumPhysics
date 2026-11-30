@@ -50,7 +50,7 @@ export default function ContentRenderer({ blocks }: { blocks: ContentBlock[] }) 
             );
           case 'code':
             return (
-              <pre key={i} className="overflow-x-auto rounded-xl border border-white/8 bg-bg-sunken p-4 font-mono text-sm text-ink-2">
+              <pre key={i} className="overflow-x-auto rounded-xl border border-black/8 bg-bg-sunken p-4 font-mono text-sm text-ink-2">
                 <code>{block.code}</code>
               </pre>
             );
