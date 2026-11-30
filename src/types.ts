@@ -1,9 +1,12 @@
+export type SimulationId = 'superposition' | 'entanglement' | 'bb84' | 'hashing';
+
 export type ContentBlock =
   | { type: 'heading'; text: string }
   | { type: 'paragraph'; text: string }
   | { type: 'list'; items: string[] }
   | { type: 'callout'; variant: 'tip' | 'warning' | 'fact'; text: string }
-  | { type: 'code'; lang: string; code: string };
+  | { type: 'code'; lang: string; code: string }
+  | { type: 'simulation'; id: SimulationId };
 
 export type Question = {
   id: string;

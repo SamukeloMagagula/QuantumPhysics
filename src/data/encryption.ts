@@ -236,6 +236,126 @@ export const encryptionModules: Module[] = [
     ],
   },
   {
+    id: 'enc-hashing',
+    title: 'Hashing',
+    summary: 'Turning any input into a fixed-size fingerprint — one-way, deterministic, and the backbone of password storage.',
+    estMinutes: 13,
+    video: { youtubeId: 'b4b8ktEV4Bg', title: 'Hashing Algorithms and Security — Computerphile' },
+    content: [
+      { type: 'heading', text: 'A different goal than encryption' },
+      {
+        type: 'paragraph',
+        text:
+          'Everything in the last module was about making a message unreadable to everyone except the intended recipient, who can always reverse the process and get the original back. Hashing does something different: it takes an input of any length and produces a short, fixed-size "fingerprint" — and it is designed so you can never reverse it back to the original input at all.',
+      },
+      { type: 'heading', text: 'Three properties that define a good hash function' },
+      {
+        type: 'list',
+        items: [
+          'Deterministic — the same input always produces exactly the same output, every time, on any computer.',
+          'One-way (irreversible) — given the output, there is no practical way to work backward to find an input that produces it.',
+          'Avalanche effect — changing even a single character of the input produces a completely different, unrecognizable output, with no partial resemblance to the original hash.',
+        ],
+      },
+      {
+        type: 'callout',
+        variant: 'fact',
+        text:
+          'A hash function always produces output of the same fixed size no matter how long the input is — SHA-256, used below, always produces exactly 256 bits (64 hex characters), whether you hash one letter or an entire book.',
+      },
+      { type: 'simulation', id: 'hashing' },
+      { type: 'heading', text: 'Why passwords are hashed, not encrypted' },
+      {
+        type: 'paragraph',
+        text:
+          'A well-built website never stores your actual password — it stores the hash of your password instead. When you log in, the site hashes what you typed and compares it to the stored hash. Because hashing is one-way, even if that database is ever stolen, attackers get a list of hashes, not usable passwords. In practice, sites also add a random "salt" to each password before hashing it, so that even two users with the identical password end up with completely different stored hashes.',
+      },
+      {
+        type: 'callout',
+        variant: 'warning',
+        text:
+          'Hashing a password is not the same as encrypting it. Encryption is meant to be reversed by whoever holds the key; a properly hashed password is never meant to be reversed by anyone, including the website itself — which is exactly why a legitimate site can only "reset" your password, never "remind" you of it.',
+      },
+      { type: 'heading', text: 'Other everyday uses' },
+      {
+        type: 'list',
+        items: [
+          'Integrity checks — software downloads are often published alongside a hash (a "checksum"); after downloading, you can hash the file yourself and compare, confirming it was not corrupted or tampered with in transit.',
+          'Version control systems like Git identify every commit by a hash of its contents, so even a one-character change produces a completely different commit id.',
+          'Blockchains chain blocks together by including the previous block\'s hash inside the next one, making the chain\'s history tamper-evident.',
+        ],
+      },
+      { type: 'heading', text: 'Hash collisions and the birthday problem' },
+      {
+        type: 'paragraph',
+        text:
+          'Because a hash function squeezes unlimited possible inputs into a fixed-size output, two different inputs producing the same hash — a "collision" — is mathematically guaranteed to be possible eventually. A good hash function just makes finding one deliberately, or stumbling on one by accident, astronomically unlikely. The "birthday problem" is the classic illustration: in a room of just 23 people, there is already a better-than-even chance two people share a birthday, far sooner than most people\'s intuition expects, because you are comparing every pair of people, not just one person against everyone else. The same math means collisions become practically likely far sooner than the raw output size alone might suggest — which is exactly why older hash functions like MD5 and SHA-1, once thought safe, were eventually retired after researchers found practical ways to engineer collisions.',
+      },
+    ],
+    quiz: [
+      {
+        id: 'q1',
+        prompt: 'What is the key difference between hashing and encryption?',
+        choices: [
+          'Hashing is meant to be irreversible; encryption is meant to be reversed with the right key',
+          'They are two names for exactly the same process',
+          'Hashing is always slower than encryption',
+          'Encryption produces a fixed-size output; hashing does not',
+        ],
+        correctIndex: 0,
+        explanation: 'Encryption is designed to be undone by someone holding the right key; a good hash function is designed so nobody can undo it at all.',
+      },
+      {
+        id: 'q2',
+        prompt: 'What is the "avalanche effect"?',
+        choices: [
+          'Hash functions get slower as the input grows',
+          'Changing one character of the input completely changes the output',
+          'Hashes can only be computed once per day',
+          'Hash outputs grow larger with longer inputs',
+        ],
+        correctIndex: 1,
+        explanation: 'A small input change should produce a totally different, unrecognizable hash output.',
+      },
+      {
+        id: 'q3',
+        prompt: 'Why do websites store a hash of your password instead of the password itself?',
+        choices: [
+          'Hashes take up less storage space',
+          'So that even if the database is stolen, attackers do not get usable passwords',
+          'Because hashing makes login faster',
+          'It is required for the website to look professional',
+        ],
+        correctIndex: 1,
+        explanation: 'Since hashing is one-way, a stolen database of hashes does not directly hand attackers working passwords.',
+      },
+      {
+        id: 'q4',
+        prompt: 'What is a hash "collision"?',
+        choices: [
+          'Two different inputs producing the same hash output',
+          'A hash function crashing',
+          'Two users logging in at the same time',
+          'A hash that is too short to be secure',
+        ],
+        correctIndex: 0,
+        explanation: 'A collision is when two distinct inputs happen to produce an identical hash output.',
+      },
+      {
+        id: 'q5',
+        prompt: 'What does adding a random "salt" to a password before hashing accomplish?',
+        choices: [
+          'It makes the hash reversible',
+          'It ensures two users with the same password get different stored hashes',
+          'It speeds up the hashing process',
+          'It shortens the resulting hash',
+        ],
+        correctIndex: 1,
+        explanation: 'A per-user random salt means identical passwords no longer produce identical stored hashes.',
+      },
+    ],
+  },
+  {
     id: 'enc-quantum-key-distribution',
     title: 'Quantum Key Distribution & the Quantum Threat',
     summary: 'How BB84 uses quantum physics to create eavesdropper-proof keys, and why quantum computers threaten today\'s encryption.',
@@ -275,6 +395,7 @@ export const encryptionModules: Module[] = [
         text:
           'Alice and Bob can detect Eve by sacrificing a small sample of their matching-basis bits and comparing them openly: if eavesdropping occurred, that sample will show an error rate higher than expected, exposing the intrusion before the real secret key is ever used.',
       },
+      { type: 'simulation', id: 'bb84' },
       {
         type: 'paragraph',
         text:

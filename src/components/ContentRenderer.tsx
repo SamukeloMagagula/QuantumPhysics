@@ -1,4 +1,5 @@
 import type { ContentBlock } from '../types';
+import SimulationBlock from './simulations/SimulationBlock';
 
 const calloutStyles: Record<string, string> = {
   tip: 'border-accent/30 bg-accent/5 text-ink-1',
@@ -53,6 +54,8 @@ export default function ContentRenderer({ blocks }: { blocks: ContentBlock[] }) 
                 <code>{block.code}</code>
               </pre>
             );
+          case 'simulation':
+            return <SimulationBlock key={i} id={block.id} />;
           default:
             return null;
         }

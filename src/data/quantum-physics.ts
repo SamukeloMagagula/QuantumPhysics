@@ -126,6 +126,7 @@ export const quantumPhysicsModules: Module[] = [
         text:
           'A useful (imperfect) analogy: think of a qubit as a spinning coin rather than a flipped one. While spinning, it is genuinely "both" — only when it lands (is measured) does it commit to heads or tails.',
       },
+      { type: 'simulation', id: 'superposition' },
       { type: 'heading', text: 'Why superposition alone is not magic' },
       {
         type: 'paragraph',
@@ -211,6 +212,7 @@ export const quantumPhysicsModules: Module[] = [
         text:
           'Imagine two gloves from the same magic pair: before you look, neither is "left" or "right" — but the instant you look at one and see it is a left glove, you know with certainty the other is a right glove, even unopened in a box on the Moon. The key quantum twist is that, unlike real gloves, the particles were not secretly left/right the whole time — the matching values are only decided at the moment of measurement, yet they always match according to the rules of their entanglement.',
       },
+      { type: 'simulation', id: 'entanglement' },
       { type: 'heading', text: 'Why entanglement matters in practice' },
       {
         type: 'list',
