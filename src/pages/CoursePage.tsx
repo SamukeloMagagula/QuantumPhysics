@@ -28,7 +28,7 @@ export default function CoursePage() {
           {'←'} All courses
         </Link>
         <div className="flex items-center gap-3">
-          <span className="text-3xl">{course.icon}</span>
+          <span className="label-mono rounded-full border border-black/15 px-2.5 py-1 text-ink-1">{course.icon}</span>
           <h1 className="font-display text-3xl">{course.title}</h1>
         </div>
         <p className="max-w-2xl text-ink-3">{course.tagline}</p>

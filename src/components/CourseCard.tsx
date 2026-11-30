@@ -14,7 +14,7 @@ export default function CourseCard({ course }: { course: Course }) {
     <Link to={`/courses/${course.id}`} className="block">
       <GlassPanel hoverable className="flex h-full flex-col gap-4 p-6">
         <div className="flex items-center gap-3">
-          <span className="text-3xl">{course.icon}</span>
+          <span className="label-mono rounded-full border border-black/15 px-2.5 py-1 text-ink-1">{course.icon}</span>
           <h3 className="font-display text-xl">{course.title}</h3>
         </div>
         <p className="flex-1 text-sm text-ink-3">{course.tagline}</p>

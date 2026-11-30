@@ -83,16 +83,16 @@ export default function ListenBar({ mod }: { mod: Module }) {
       <div className="flex items-center gap-2">
         {status === 'playing' ? (
           <button type="button" className="btn-ghost" onClick={handlePause}>
-            {'⏸'} Pause
+            Pause
           </button>
         ) : (
           <button type="button" className="btn-primary" disabled={status === 'loading' || !voice} onClick={handlePlay}>
-            {status === 'loading' ? 'Loading…' : '▶ Listen to this lesson'}
+            {status === 'loading' ? 'Loading…' : 'Listen to this lesson'}
           </button>
         )}
         {status !== 'idle' && (
           <button type="button" className="btn-ghost" onClick={handleStop}>
-            {'⏹'} Stop
+            Stop
           </button>
         )}
       </div>
