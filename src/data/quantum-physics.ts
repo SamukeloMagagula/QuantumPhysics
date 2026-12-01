@@ -127,6 +127,13 @@ export const quantumPhysicsModules: Module[] = [
           'A useful (imperfect) analogy: think of a qubit as a spinning coin rather than a flipped one. While spinning, it is genuinely "both" — only when it lands (is measured) does it commit to heads or tails.',
       },
       { type: 'simulation', id: 'superposition' },
+      { type: 'heading', text: 'Seeing it in 3D: the Bloch sphere' },
+      {
+        type: 'paragraph',
+        text:
+          'Physicists usually picture a qubit\'s state as a point on the surface of a sphere, called the Bloch sphere — the north pole is a pure |0⟩, the south pole a pure |1⟩, and every other point is some superposition of the two. This isn\'t just a teaching trick: it reveals a real property plain probabilities hide. Two qubits can have the exact same odds of measuring 0 or 1, yet still be different quantum states — because they sit at different points around the sphere\'s equator at that same "latitude." That extra freedom is called phase, and it\'s essential to how quantum algorithms actually work.',
+      },
+      { type: 'simulation', id: 'bloch-sphere' },
       { type: 'heading', text: 'Why superposition alone is not magic' },
       {
         type: 'paragraph',
