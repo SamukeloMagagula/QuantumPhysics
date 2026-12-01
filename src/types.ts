@@ -1,4 +1,11 @@
-export type SimulationId = 'superposition' | 'entanglement' | 'bb84' | 'hashing' | 'bloch-sphere';
+export type SimulationId =
+  | 'superposition'
+  | 'entanglement'
+  | 'bb84'
+  | 'hashing'
+  | 'bloch-sphere'
+  | 'polarization'
+  | 'neural-net';
 
 export type ContentBlock =
   | { type: 'heading'; text: string }

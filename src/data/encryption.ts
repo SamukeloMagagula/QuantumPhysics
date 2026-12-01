@@ -375,6 +375,12 @@ export const encryptionModules: Module[] = [
           'BB84, proposed by Charles Bennett and Gilles Brassard in 1984, is the original quantum key distribution protocol. The sender (traditionally called Alice) encodes each bit of a potential key as the quantum state of a single photon, chosen randomly from two different measurement "bases" (think of them as two different ways of asking "what is this photon\'s value?"). The receiver (Bob) measures each photon, also choosing randomly between the same two bases.',
       },
       {
+        type: 'paragraph',
+        text:
+          'Concretely, a "basis" here is a direction to measure a photon\'s polarization against. Try sending a photon through a filter below at different angles and see what actually happens physically — this is the real mechanism the bit-and-basis table further down is abstracting.',
+      },
+      { type: 'simulation', id: 'polarization' },
+      {
         type: 'list',
         items: [
           'If Bob happens to measure using the same basis Alice used to encode, he gets the correct bit with certainty.',

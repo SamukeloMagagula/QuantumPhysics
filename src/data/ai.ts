@@ -139,6 +139,7 @@ export const aiModules: Module[] = [
           'Weights — the adjustable numbers that determine how strongly each connection influences the next layer; these are what training actually changes.',
         ],
       },
+      { type: 'simulation', id: 'neural-net' },
       { type: 'heading', text: 'How training actually works' },
       {
         type: 'paragraph',

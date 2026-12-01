@@ -6,9 +6,11 @@ import EntanglementSim from './EntanglementSim';
 import BB84Sim from './BB84Sim';
 import HashingSim from './HashingSim';
 
-// Three.js + react-three-fiber/drei are heavy (~1MB) — lazy-load this one so the rest of the
-// app's initial bundle doesn't pay for it until a learner actually opens this simulation.
+// Three.js + react-three-fiber/drei are heavy (~1MB) — lazy-load these so the rest of the app's
+// initial bundle doesn't pay for it until a learner actually opens a 3D simulation.
 const BlochSphereSim = lazy(() => import('./BlochSphereSim'));
+const PolarizationSim = lazy(() => import('./PolarizationSim'));
+const NeuralNetSim = lazy(() => import('./NeuralNetSim'));
 
 const SIMULATIONS: Record<SimulationId, React.ComponentType> = {
   superposition: SuperpositionSim,
@@ -16,6 +18,8 @@ const SIMULATIONS: Record<SimulationId, React.ComponentType> = {
   bb84: BB84Sim,
   hashing: HashingSim,
   'bloch-sphere': BlochSphereSim,
+  polarization: PolarizationSim,
+  'neural-net': NeuralNetSim,
 };
 
 const LABELS: Record<SimulationId, string> = {
@@ -24,6 +28,8 @@ const LABELS: Record<SimulationId, string> = {
   bb84: 'Interactive simulation',
   hashing: 'Interactive simulation',
   'bloch-sphere': 'Interactive 3D simulation',
+  polarization: 'Interactive 3D simulation',
+  'neural-net': 'Interactive 3D simulation',
 };
 
 export default function SimulationBlock({ id }: { id: SimulationId }) {
