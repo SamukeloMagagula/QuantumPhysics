@@ -218,8 +218,21 @@ export function RoomRunner({ roomId, onExit }: RoomRunnerProps) {
   );
 }
 
+function sanitizeHtml(html: string): string {
+  return html
+    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+    .replace(/<iframe\b[^<]*(?:(?!<\/iframe>)<[^<]*)*<\/iframe>/gi, '')
+    .replace(/\son\w+\s*=\s*"[^"]*"/gi, '')
+    .replace(/\son\w+\s*=\s*'[^']*'/gi, '')
+    .replace(/\son\w+\s*=\s*[^\s>]+/gi, '')
+    .replace(/(href|src)\s*=\s*(["']?)\s*javascript:[^"'\s>]*/gi, '$1=$2#');
+}
+
 function TaskCard({ roomId, task, onSolved }: { roomId: string; task: RoomTaskView; onSolved: (result: AnswerResult) => void }) {
-  const html = useMemo(() => marked.parse(task.bodyMarkdown, { async: false }) as string, [task.bodyMarkdown]);
+  const html = useMemo(
+    () => sanitizeHtml(marked.parse(task.bodyMarkdown, { async: false }) as string),
+    [task.bodyMarkdown]
+  );
   return (
     <section className="a-rise space-y-3">
       <div className="prose-room glass rounded-2xl p-5" dangerouslySetInnerHTML={{ __html: html }} />
